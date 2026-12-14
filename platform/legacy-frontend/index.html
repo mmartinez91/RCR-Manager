@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de control · Plataforma LoRa</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-flame">▲</span>
+      <!-- El cliente activo va en la cabecera y no en un menu escondido: con
+           varios clientes, mirar el panel del equivocado y creer que todo
+           esta en orden es un fallo silencioso. -->
+      <span id="tenant-name" class="brand-tenant"></span>
+      <select id="tenant-switch" class="tenant-switch" hidden
+              title="Cambiar de cliente"></select>
+      <span id="support-badge" class="tag-support" hidden>SOPORTE</span>
+    </div>
+    <div class="topbar-stats" id="topbar-stats"></div>
+    <a href="/gestion" class="btn-ghost" id="ir-gestion">Gestion &#9654;</a>
+    <div class="topbar-user">
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn-ghost">Salir</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Alertas activas <span class="badge" id="alert-count">0</span></h2>
+        <ul id="alert-list" class="item-list"></ul>
+      </section>
+      <section class="panel" id="maintenance-panel" hidden>
+        <h2>Mantenimiento <span class="badge badge-warn" id="maint-count">0</span></h2>
+        <ul id="maint-list" class="item-list"></ul>
+      </section>
+      <section class="panel">
+        <h2>Nodos <span class="badge badge-dim" id="node-count"></span></h2>
+        <ul id="node-list" class="item-list"></ul>
+      </section>
+    </aside>
+    <main class="map-wrap">
+      <div id="map"></div>
+    </main>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

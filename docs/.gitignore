@@ -1,0 +1,4 @@
+# Volcados de inspeccion que generan las herramientas de presentaciones
+*.inspect.ndjson
+# Ficheros temporales de Office
+~$*

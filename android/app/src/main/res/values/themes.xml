@@ -1,0 +1,30 @@
+<resources>
+    <!--
+      Tema de la ventana, no de la interfaz. Compose pinta todo lo que se ve;
+      esto solo decide como es la ventana ANTES de que Compose dibuje su primer
+      fotograma, y de que color son los iconos de las barras del sistema.
+
+      QUE HABIA AQUI, Y POR QUE SE VEIA MAL
+      El padre era `android:Theme.Material.NoActionBar`: la variante OSCURA del
+      tema del framework de Android 5, de 2014. Dos consecuencias visibles:
+
+        1. Fondo de ventana oscuro bajo una app clara, asi que al abrir la app
+           habia un destello negro antes del primer fotograma de Compose.
+        2. Iconos de las barras del sistema en CLARO, porque es lo que
+           corresponde a un tema oscuro. Sobre la barra superior clara de la
+           app, el reloj y los iconos salian en blanco sobre beige: ilegibles.
+
+      Se sube a la variante Light y se le da un fondo de ventana del color de
+      la superficie de Compose, para que no haya salto. La apariencia de los
+      iconos ya no se clava aqui: la decide MainActivity segun el tema activo,
+      que es lo unico que funciona con tema claro Y oscuro.
+
+      Los `statusBarColor` y `navigationBarColor` que habia se han quitado. En
+      API 35 el sistema los IGNORA —el borde a borde es obligatorio—, asi que
+      eran dos lineas que no hacian nada y que hacian creer que el asunto
+      estaba resuelto.
+    -->
+    <style name="Theme.Rcr" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

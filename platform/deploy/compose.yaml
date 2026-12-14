@@ -1,0 +1,127 @@
+name: rcr
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rcr
+      POSTGRES_DB: rcr
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rcr -d rcr"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+
+  app:
+    build: ..
+    restart: unless-stopped
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      TRUST_PROXY_HOPS: 1
+      PUBLIC_BASE_URL: https://${PUBLIC_HOST}
+      DATABASE_URL: postgres://rcr_app:${DATABASE_APP_PASSWORD}@db:5432/rcr
+      DATABASE_ADMIN_URL: ""
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [backend]
+
+  notifications:
+    build: ..
+    restart: unless-stopped
+    command: ["node", "tools/notification-worker.js"]
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://rcr_app:${DATABASE_APP_PASSWORD}@db:5432/rcr
+      DATABASE_ADMIN_URL: ""
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [backend]
+
+  proxy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [app]
+    networks: [backend]
+
+  admin:
+    build: ..
+    profiles: [ops]
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      DATABASE_ADMIN_URL: postgres://rcr:${POSTGRES_ADMIN_PASSWORD}@db:5432/rcr
+      # tools/restaurar-cliente.js LEE la copia con el rol dueno y ESCRIBE con
+      # el rol de aplicacion, a proposito: asi la politica RLS rechaza
+      # cualquier fila que no sea del cliente que se esta restaurando.
+      DATABASE_URL: postgres://rcr_app:${DATABASE_APP_PASSWORD}@db:5432/rcr
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [backend]
+
+  backup:
+    image: postgres:16-alpine
+    profiles: [ops]
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: rcr
+      PGUSER: rcr
+      PGPASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    volumes:
+      - backups:/backups
+      - ./backup.sh:/opt/rcr/backup.sh:ro
+    entrypoint: ["sh", "/opt/rcr/backup.sh"]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [backend]
+
+  restore-drill:
+    image: postgres:16-alpine
+    profiles: [ops]
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: rcr
+      PGUSER: rcr
+      PGPASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+    volumes:
+      - backups:/backups:ro
+      - ./restore-drill.sh:/opt/rcr/restore-drill.sh:ro
+    entrypoint: ["sh", "/opt/rcr/restore-drill.sh"]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [backend]
+
+networks:
+  backend:
+    internal: false
+
+volumes:
+  postgres-data:
+  backups:
+  caddy-data:
+  caddy-config:

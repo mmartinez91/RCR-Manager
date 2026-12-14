@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión · Plataforma LoRa</title>
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/gestion.css" />
+</head>
+<body class="gestion-body">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-flame">▲</span>
+      <span id="tenant-name" class="brand-tenant"></span>
+      <select id="tenant-switch" class="tenant-switch" hidden title="Cambiar de cliente"></select>
+      <span id="support-badge" class="tag-support" hidden>SOPORTE</span>
+    </div>
+    <div class="topbar-stats">
+      <!-- Enlace al mapa: quien está gestionando tiene que poder volver a
+           mirar si hay fuego de un clic, y ver el contador sin cambiar de
+           página. Se refresca cada 30 s, no cada 5: aquí no hay que vigilar. -->
+      <a href="/" class="btn-ghost" id="ir-mapa">◄ Mapa</a>
+      <span id="contador-alertas" class="contador-alertas"></span>
+    </div>
+    <div class="topbar-user">
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn-ghost">Salir</button>
+    </div>
+  </header>
+
+  <div class="gestion-layout">
+    <nav class="rail" id="rail">
+      <a href="#/redes"        data-vista="redes">Redes</a>
+      <a href="#/nodos"        data-vista="nodos">Nodos</a>
+      <a href="#/credenciales" data-vista="credenciales" data-necesita="credencial.ver">Credenciales</a>
+      <a href="#/provision"    data-vista="provision"    data-necesita="provision.generar">Provisión</a>
+      <a href="#/auditoria"    data-vista="auditoria"    data-necesita="auditoria.ver">Auditoría</a>
+      <a href="#/consumo"      data-vista="consumo"      data-necesita="consumo.ver">Consumo</a>
+    </nav>
+
+    <main class="vista" id="vista">
+      <p class="cargando">Cargando…</p>
+    </main>
+  </div>
+
+  <!-- Diálogo bloqueante. Se usa para el token de ingesta, que se enseña UNA
+       sola vez: si se cerrara solo o se refrescara por debajo, el token se
+       pierde y hay que revocar y emitir otro. -->
+  <div class="modal-fondo" id="modal-fondo" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="aviso-flotante" id="aviso" hidden></div>
+
+  <script src="/js/comun.js"></script>
+  <script src="/js/gestion.js"></script>
+</body>
+</html>

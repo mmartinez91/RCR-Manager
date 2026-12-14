@@ -1,0 +1,56 @@
+{
+  "name": "rcr-platform",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Plataforma SaaS multi-tenant para gestion de redes LoRa: nodos, telemetria y alertas. Primer caso de uso: camaras termicas de deteccion de incendios.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "worker:notifications": "node tools/notification-worker.js",
+    "flasher": "npm --prefix ../flasher start",
+    "migrate": "node server/migrate.js",
+    "migrate:status": "node server/migrate.js --status",
+    "bootstrap": "node tools/pg-bootstrap.js",
+    "tenant": "node tools/tenant.js",
+    "import:sqlite": "node tools/import-sqlite.js",
+    "test:aislamiento": "node tools/test-aislamiento.js",
+    "simulate": "node tools/simulate.js",
+    "test:frontera": "node tools/test-frontera.js",
+    "test:ingesta": "node tools/test-ingesta.js",
+    "test:datos": "node tools/test-datos.js",
+    "test:lorawan": "node tools/test-lorawan.js",
+    "test:caida": "node tools/test-caida.js",
+    "test": "node tools/test-migraciones.js && node tools/test-notification-transports.js && node tools/test-aislamiento.js && node tools/test-frontera.js && node tools/test-triangulate.js && node tools/test-mqtt-config.js && node tools/test-ingesta.js && node tools/test-datos.js && node tools/test-lorawan.js && node tools/test-caida.js && node tools/test-panel.js && node tools/test-gestion.js && node tools/test-usuarios.js && node tools/test-proveedor.js && node tools/test-alerting.js && node tools/test-escrow.js && node tools/test-escrow-http.js && node tools/test-restauracion.js && npm run test:ui",
+    "retencion": "node tools/retencion.js",
+    "test:panel": "node tools/test-panel.js",
+    "test:gestion": "node tools/test-gestion.js",
+    "test:usuarios": "node tools/test-usuarios.js",
+    "test:proveedor": "node tools/test-proveedor.js",
+    "test:ui": "node tools/test-operaciones-ui.js",
+    "test:alerting": "node tools/test-alerting.js",
+    "test:notification-transports": "node tools/test-notification-transports.js",
+    "test:migraciones": "node tools/test-migraciones.js",
+    "test:escrow": "node tools/test-escrow.js",
+    "restaurar:cliente": "node tools/restaurar-cliente.js",
+    "test:restauracion": "node tools/test-restauracion.js",
+    "test:triangulate": "node tools/test-triangulate.js",
+    "test:mqtt-config": "node tools/test-mqtt-config.js",
+    "test:escrow-http": "node tools/test-escrow-http.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mqtt": "^5.10.4",
+    "nodemailer": "^9.0.6",
+    "pg": "^8.23.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.9.0"
+  }
+}

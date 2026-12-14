@@ -1,0 +1,1111 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+  (uuid "30003504-08b7-5f4f-a44c-a73cfb4f0d0b")
+  (paper "A4")
+  (title_block (title "Entradas de alimentacion: 12/24 V, solar, PoE -> VIN 6-36 V") (date "2026-10-27") (rev "A") (company "RCR") (comment 1 "Generado con tools/gen_sch.py desde design.py"))
+  (lib_symbols
+    (symbol "Connector:Screw_Terminal_01x02"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "J"
+        (at 0 2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Screw_Terminal_01x02"
+        (at 0 -5.08 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "screw terminal"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_fp_filters" "TerminalBlock*:*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "Screw_Terminal_01x02_1_1"
+        (rectangle
+          (start -1.27 1.27)
+          (end 1.27 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -0.5334 0.3302)
+            (xy 0.3302 -0.508))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -2.2098)
+            (xy 0.3302 -3.048))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 0.508)
+            (xy 0.508 -0.3302))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -2.032)
+            (xy 0.508 -2.8702))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -2.54)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:Polyfuse"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "F"
+        (at -2.54 0 90)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Polyfuse"
+        (at 2.54 0 90)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 1.27 -5.08 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_fp_filters" "*polyfuse* *PTC*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "Polyfuse_0_1"
+        (polyline
+          (pts
+            (xy -1.524 2.54)
+            (xy -1.524 1.524)
+            (xy 1.524 -1.524)
+            (xy 1.524 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -0.762 2.54)
+          (end 0.762 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "Polyfuse_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:D_TVS"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "D_TVS"
+        (at 0 -2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Description" "Bidirectional transient-voltage-suppression diode"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "diode TVS thyrector"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "D_TVS_0_1"
+        (polyline
+          (pts
+            (xy -2.54 1.27)
+            (xy -2.54 -1.27)
+            (xy 2.54 1.27)
+            (xy 2.54 -1.27)
+            (xy -2.54 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.508 1.27)
+            (xy 0 1.27)
+            (xy 0 -1.27)
+            (xy -0.508 -1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "D_TVS_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "A1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:D_Schottky"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "D_Schottky"
+        (at 0 -2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Description" "Schottky diode"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "diode Schottky"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "D_Schottky_0_1"
+        (polyline
+          (pts
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.27 -1.27)
+            (xy -1.27 0)
+            (xy 1.27 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "D_Schottky_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Converter_DCDC_Isolated:Ag9905LP"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "U"
+        (at -7.62 7.62 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Ag9905LP"
+        (at 10.16 7.62 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify right)))
+      (property "Footprint" "Converter_DCDC:Converter_DCDC_Silvertel_Ag99xxLP_THT"
+        (at 0 -5.08 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://silvertel.com/images/datasheets/Ag9900M-datasheet-ultra-miniature-isolated-Power-over-Ethernet-POE-module.pdf"
+        (at 0 -7.62 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Description" "Regulated 7W DC/DC PoE converter IEEE 802.3af, 36V-57V input, +5V Output Voltage, LP-DIL-8"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Silvertel isolated isolation dc-dc converter transformer power-over-ethernet over temperature protection short-circuit protection"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_fp_filters" "Converter*DCDC*Silvertel*Ag99xxLP*THT*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "Ag9905LP_0_1"
+        (rectangle
+          (start -7.62 5.08)
+          (end 7.62 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy 0 5.08)
+            (xy 0 3.81))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 -2.54)
+            (xy 0 -3.81))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "Ag9905LP_1_1"
+        (pin power_out line
+          (at 10.16 2.54 180)
+          (length 2.54)
+          (name "+VDC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 10.16 2.54 180)
+          (length 2.54)
+          (hide yes)
+          (name "+VDC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_out line
+          (at 10.16 -2.54 180)
+          (length 2.54)
+          (name "-VDC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 10.16 0 180)
+          (length 2.54)
+          (name "ADJ"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -10.16 2.54 0)
+          (length 2.54)
+          (name "VIN+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -10.16 2.54 0)
+          (length 2.54)
+          (hide yes)
+          (name "VIN+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -10.16 -2.54 0)
+          (length 2.54)
+          (name "VIN-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -10.16 -2.54 0)
+          (length 2.54)
+          (hide yes)
+          (name "VIN-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:C_Polarized"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C_Polarized"
+        (at 0.635 -2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Description" "Polarized capacitor"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_fp_filters" "CP_*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "C_Polarized_0_1"
+        (rectangle
+          (start -2.286 0.508)
+          (end 2.286 1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.778 2.286)
+            (xy -0.762 2.286))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 2.794)
+            (xy -1.27 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start 2.286 -0.508)
+          (end -2.286 -1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline))))
+      (symbol "C_Polarized_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "power:PWR_FLAG"
+      (power global)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "#FLG"
+        (at 0 1.905 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "PWR_FLAG"
+        (at 0 3.81 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Description" "Special symbol for telling ERC where power comes from"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "flag power"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "PWR_FLAG_0_0"
+        (pin power_out line
+          (at 0 0 90)
+          (length 0)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "PWR_FLAG_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 1.27)
+            (xy -1.016 1.905)
+            (xy 0 2.54)
+            (xy 1.016 1.905)
+            (xy 0 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (embedded_fonts no))
+  )
+  (text "Entradas de alimentacion: 12/24 V, solar, PoE -> VIN 6-36 V" (exclude_from_sim no) (at 15 20 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left bottom)) (uuid "9fcdccd1-02ae-514c-a143-32911bfe9af1"))
+  (symbol (lib_id "Connector:Screw_Terminal_01x02") (at 33.02 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "307ed711-4426-56ab-943b-29252e0a05e3")
+    (property "Reference" "J3" (at 33.02 30.48 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "12/24 V" (at 33.02 38.1 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 33.02 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 33.02 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 33.02 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 33.02 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "5a5e3e4c-b59f-52fa-afc4-ffcb6c30f124"))
+    (pin "2" (uuid "8d3b2718-2a7e-5700-a83f-728de38e8dc0"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "J3") (unit 1)))))
+  (wire (pts (xy 27.94 33.02) (xy 25.4 33.02)) (stroke (width 0) (type default)) (uuid "1def31df-ae18-5ca0-a397-f29a1d5ab5d9"))
+  (global_label "VDC_IN" (shape passive) (at 25.4 33.02 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b81cae9d-5282-5879-8028-c93a3f2dfab2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 27.94 35.56) (xy 25.4 35.56)) (stroke (width 0) (type default)) (uuid "a12c9b63-36f9-50a5-ad66-be2ba9b7e190"))
+  (global_label "GND" (shape passive) (at 25.4 35.56 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c371f343-553a-591d-bd68-a0820c0070e9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:Polyfuse") (at 45.72 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7d38821-30af-5bb3-b8c2-f4e9e07b1fd7")
+    (property "Reference" "F1" (at 43.18 48.26 90) (effects (font (size 1.27 1.27))))
+    (property "Value" "PTC 1.5A 33V" (at 48.26 48.26 90) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Fuse:Fuse_1812_4532Metric" (at 46.99 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 45.72 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resettable fuse, polymeric positive temperature coefficient" (at 45.72 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 45.72 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "aca2c370-bbe5-5187-bc76-0483283d3cb8"))
+    (pin "2" (uuid "896adc71-9866-5fdf-ae4a-447f6f7702ed"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "F1") (unit 1)))))
+  (wire (pts (xy 45.72 44.45) (xy 45.72 41.91)) (stroke (width 0) (type default)) (uuid "fbd864de-3b7f-5eea-bc30-487cbe587122"))
+  (global_label "VDC_IN" (shape passive) (at 45.72 41.91 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "be49c262-51dd-57a9-be17-78bdfbda4192") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 45.72 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 45.72 52.07) (xy 45.72 54.61)) (stroke (width 0) (type default)) (uuid "a225c505-2d91-5d13-9746-cebc7ff638bc"))
+  (global_label "VDC_F" (shape passive) (at 45.72 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3df7229d-d51d-5c2f-8867-754e3f79cf2d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 45.72 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:D_TVS") (at 73.66 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "32ab75d2-5a7d-5aa7-acf1-abc01a86d44f")
+    (property "Reference" "D1" (at 73.66 30.48 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SMBJ33CA" (at 73.66 35.56 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMB" (at 73.66 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 73.66 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Bidirectional transient-voltage-suppression diode" (at 73.66 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 73.66 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "c7fa5b90-94fd-5aad-9e8e-eec59c50b0cf"))
+    (pin "2" (uuid "573b7b05-aab1-56c2-bf24-5bac76f7b159"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "D1") (unit 1)))))
+  (wire (pts (xy 69.85 33.02) (xy 67.31 33.02)) (stroke (width 0) (type default)) (uuid "452ef8c6-c5de-56e5-939c-a55c9d5115a8"))
+  (global_label "VDC_F" (shape passive) (at 67.31 33.02 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1739b99a-29ca-51a0-8f95-c7713b4d92bb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 77.47 33.02) (xy 80.01 33.02)) (stroke (width 0) (type default)) (uuid "e9900dc0-c47b-5e94-9cce-584d4bbc0048"))
+  (global_label "GND" (shape passive) (at 80.01 33.02 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6aa1a026-149e-5368-b2e3-a3e799f8f796") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 80.01 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:D_Schottky") (at 106.68 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0233831f-aeda-5834-8a04-6c3fae9263d8")
+    (property "Reference" "D2" (at 106.68 30.48 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SS310" (at 106.68 35.56 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMA" (at 106.68 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 106.68 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Schottky diode" (at 106.68 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 106.68 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "83fb5708-2648-506c-8251-f59a69b52932"))
+    (pin "2" (uuid "6b11b8f5-aca5-530b-8afc-c1bfc4550f90"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "D2") (unit 1)))))
+  (wire (pts (xy 102.87 33.02) (xy 100.33 33.02)) (stroke (width 0) (type default)) (uuid "ff6b667f-6e41-50a6-987f-bf3b820d72f6"))
+  (global_label "VIN" (shape passive) (at 100.33 33.02 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "31590fca-c27f-541b-9a86-cd6e2a1a774b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 100.33 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 110.49 33.02) (xy 113.03 33.02)) (stroke (width 0) (type default)) (uuid "eaae2fad-9329-59d3-9360-427beb20e70f"))
+  (global_label "VDC_F" (shape passive) (at 113.03 33.02 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9cc47b58-d1dd-5f9d-8a74-a62fe39099aa") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 113.03 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Connector:Screw_Terminal_01x02") (at 149.86 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ed4ea169-4d3d-5daf-8a0b-5753930cae0d")
+    (property "Reference" "J4" (at 149.86 30.48 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Solar 6/12 V" (at 149.86 38.1 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 149.86 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 149.86 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 149.86 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 149.86 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "3e598dd9-5480-54f8-b4f3-92c575b410be"))
+    (pin "2" (uuid "ceedf225-d912-5446-b31b-7e2770d98553"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "J4") (unit 1)))))
+  (wire (pts (xy 144.78 33.02) (xy 142.24 33.02)) (stroke (width 0) (type default)) (uuid "dbc11fe5-549e-5b01-8cfc-31be949bf0c4"))
+  (global_label "VSOL_IN" (shape passive) (at 142.24 33.02 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c0eb67bb-8ade-5646-8d56-5b2d3cf5efce") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 144.78 35.56) (xy 142.24 35.56)) (stroke (width 0) (type default)) (uuid "3e61589b-2621-5aaf-b6bf-359589353acb"))
+  (global_label "GND" (shape passive) (at 142.24 35.56 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "992e9303-5568-5ee0-9cfe-cdf50a1413d5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:Polyfuse") (at 162.56 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b99c606d-fc26-5bfd-928a-0c8bff13ade2")
+    (property "Reference" "F2" (at 160.02 48.26 90) (effects (font (size 1.27 1.27))))
+    (property "Value" "PTC 1.5A 33V" (at 165.1 48.26 90) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Fuse:Fuse_1812_4532Metric" (at 163.83 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 162.56 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resettable fuse, polymeric positive temperature coefficient" (at 162.56 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 162.56 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "eabd5fbe-74cd-5afd-8c8b-283550d9b36e"))
+    (pin "2" (uuid "abf16427-0429-5fcc-bdd7-4d57801c133d"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "F2") (unit 1)))))
+  (wire (pts (xy 162.56 44.45) (xy 162.56 41.91)) (stroke (width 0) (type default)) (uuid "b199f598-aa86-5907-8158-09ff56a448af"))
+  (global_label "VSOL_IN" (shape passive) (at 162.56 41.91 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9ac0d8c8-6131-525d-afec-e6a6348710a7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 162.56 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 162.56 52.07) (xy 162.56 54.61)) (stroke (width 0) (type default)) (uuid "cee689a3-727c-5499-b926-d5abe9bcda49"))
+  (global_label "VSOL_F" (shape passive) (at 162.56 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3926bdbd-d6a1-5d2f-ba0a-ea10715d002a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 162.56 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:D_TVS") (at 190.5 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cc013037-9f12-5d0c-986c-f5b14faa9a4d")
+    (property "Reference" "D3" (at 190.5 30.48 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SMBJ33CA" (at 190.5 35.56 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMB" (at 190.5 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 190.5 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Bidirectional transient-voltage-suppression diode" (at 190.5 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 190.5 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "793b0d4e-91bc-50cb-8930-305e8062ea32"))
+    (pin "2" (uuid "9181b235-b3d5-5967-9134-1e51b5ecfda0"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "D3") (unit 1)))))
+  (wire (pts (xy 186.69 33.02) (xy 184.15 33.02)) (stroke (width 0) (type default)) (uuid "41e99695-ed19-5e72-8c51-3f7e6af1d574"))
+  (global_label "VSOL_F" (shape passive) (at 184.15 33.02 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b4fdf810-23d0-5b49-9bc4-5914b66cce21") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 184.15 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 194.31 33.02) (xy 196.85 33.02)) (stroke (width 0) (type default)) (uuid "a184732d-6070-5282-80b4-7cc6421c5216"))
+  (global_label "GND" (shape passive) (at 196.85 33.02 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7de33137-7749-5e96-8a2b-d425ee5e9ba5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 196.85 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:D_Schottky") (at 226.06 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6f09cb9c-c550-55d6-9d58-720485cfb41b")
+    (property "Reference" "D4" (at 226.06 30.48 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SS310" (at 226.06 35.56 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMA" (at 226.06 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 226.06 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Schottky diode" (at 226.06 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 226.06 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "6c4fd44b-5a14-5aa8-ab76-b9c790e1c64d"))
+    (pin "2" (uuid "7afee4b9-d97f-594b-9d8d-8d42f7420132"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "D4") (unit 1)))))
+  (wire (pts (xy 222.25 33.02) (xy 219.71 33.02)) (stroke (width 0) (type default)) (uuid "babcc5c8-cad1-5e75-a574-0b7760d0ba44"))
+  (global_label "VIN" (shape passive) (at 219.71 33.02 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "282f50c3-4894-5381-b9f4-12ec9b25efc4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 219.71 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 229.87 33.02) (xy 232.41 33.02)) (stroke (width 0) (type default)) (uuid "1aa34afc-7da0-53bc-8a41-d0889227aeb5"))
+  (global_label "VSOL_F" (shape passive) (at 232.41 33.02 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3436e2b5-3ab6-5379-a916-1ae66b8c8853") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 232.41 33.02 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Converter_DCDC_Isolated:Ag9905LP") (at 38.1 86.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a3c798fe-7cce-567a-879f-51a065c20a2c")
+    (property "Reference" "U1" (at 30.48 78.74 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Ag9912LP" (at 48.26 78.74 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Converter_DCDC:Converter_DCDC_Silvertel_Ag99xxLP_THT" (at 38.1 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "https://silvertel.com/images/datasheets/Ag9900M-datasheet-ultra-miniature-isolated-Power-over-Ethernet-POE-module.pdf" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Regulated 7W DC/DC PoE converter IEEE 802.3af, 36V-57V input, +5V Output Voltage, LP-DIL-8" (at 38.1 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "poe" (at 38.1 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "0fd15a04-3982-55e1-a399-d20a8b548f6c"))
+    (pin "2" (uuid "61f0d8c8-b06c-5284-ac89-c89368d2493a"))
+    (pin "3" (uuid "9f266d2a-e0cf-542b-b42f-e41edcf8c8c0"))
+    (pin "4" (uuid "fb157f25-03a6-53c2-a2a4-570f60e62522"))
+    (pin "5" (uuid "54f67092-9d44-5afc-9854-d1a50f580cb7"))
+    (pin "6" (uuid "458f104f-c025-5193-90aa-8c0671be61b7"))
+    (pin "7" (uuid "6f6714ac-f98b-5994-a954-4c105fc11aa8"))
+    (pin "8" (uuid "ed8b228b-cc2a-5112-bd62-bc5fb9656492"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "U1") (unit 1)))))
+  (wire (pts (xy 48.26 83.82) (xy 50.8 83.82)) (stroke (width 0) (type default)) (uuid "deaf4642-1857-536e-a109-fed441d1215d"))
+  (global_label "POE_12V" (shape passive) (at 50.8 83.82 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0e6851f0-c834-5e4f-9b10-660022e3a2e6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 48.26 83.82) (xy 50.8 83.82)) (stroke (width 0) (type default)) (uuid "6c3eacec-92d1-59b9-a5bb-1ac3473379cf"))
+  (global_label "POE_12V" (shape passive) (at 50.8 83.82 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "129608a6-140c-5357-899d-ed90b7ba25f8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 48.26 88.9) (xy 50.8 88.9)) (stroke (width 0) (type default)) (uuid "721d2f4f-78e6-58c0-abd5-104ccf01ad9a"))
+  (global_label "GND" (shape passive) (at 50.8 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b40e276b-6de7-59c1-b1b6-f4a8b664dd72") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 88.9 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (no_connect (at 48.26 86.36) (uuid "69f0ea83-e65a-5c01-80db-d9c7218b6fa3"))
+  (wire (pts (xy 27.94 83.82) (xy 25.4 83.82)) (stroke (width 0) (type default)) (uuid "7ac9ee28-2638-5d6b-9bea-5e58638e60d1"))
+  (global_label "POE_VP" (shape passive) (at 25.4 83.82 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "32cf8c7b-3e26-5eeb-b3cc-da47f27f929e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 27.94 83.82) (xy 25.4 83.82)) (stroke (width 0) (type default)) (uuid "31bb351a-f9c2-5457-9b8c-fd2ca238e245"))
+  (global_label "POE_VP" (shape passive) (at 25.4 83.82 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0ecb2445-563e-55f0-b4d6-115a5df77d5d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 27.94 88.9) (xy 25.4 88.9)) (stroke (width 0) (type default)) (uuid "6f7e7ba0-ec39-516e-9171-41168d3d57bd"))
+  (global_label "POE_VN" (shape passive) (at 25.4 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "166acc70-db6c-54d5-867c-013c9512bc6e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 88.9 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 27.94 88.9) (xy 25.4 88.9)) (stroke (width 0) (type default)) (uuid "caaf51aa-f9e0-5ec5-a895-4af4838f7492"))
+  (global_label "POE_VN" (shape passive) (at 25.4 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2bd5b53f-ae14-5457-a593-3b1530f0c762") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 88.9 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:D_Schottky") (at 83.82 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "144b84cd-e495-5414-a2b1-ee4a4f3df27c")
+    (property "Reference" "D5" (at 83.82 78.74 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SS310" (at 83.82 83.82 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMA" (at 83.82 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 83.82 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Schottky diode" (at 83.82 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "poe" (at 83.82 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "04e219ae-12c0-5d07-a382-b225873663e7"))
+    (pin "2" (uuid "bfe5aa5d-f8d3-5cbd-b0f6-c94963ad9106"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "D5") (unit 1)))))
+  (wire (pts (xy 80.01 81.28) (xy 77.47 81.28)) (stroke (width 0) (type default)) (uuid "47029583-60f5-5608-890d-8111cdb3d2ef"))
+  (global_label "VIN" (shape passive) (at 77.47 81.28 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3ec4c027-6054-55a8-9052-765133d8cacd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 77.47 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 87.63 81.28) (xy 90.17 81.28)) (stroke (width 0) (type default)) (uuid "28537b39-5e8f-5715-bd64-3776889035eb"))
+  (global_label "POE_12V" (shape passive) (at 90.17 81.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6686a882-396b-5d93-a018-84ee7fd3ea52") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 90.17 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "Device:C_Polarized") (at 114.3 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3b588374-344a-5625-9dfd-5b562aebe429")
+    (property "Reference" "C1" (at 114.935 91.44 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100uF 50V" (at 114.935 96.52 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:CP_Elec_10x10" (at 115.2652 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 114.3 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Polarized capacitor" (at 114.3 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 114.3 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "d2e3b3d3-8f44-5dce-aff5-7c3d66ebe8b0"))
+    (pin "2" (uuid "53173f78-3c4d-5d29-86f7-5c00db501b11"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "C1") (unit 1)))))
+  (wire (pts (xy 114.3 90.17) (xy 114.3 87.63)) (stroke (width 0) (type default)) (uuid "63d4df41-8f00-597f-96bd-5bbbdaa8bed0"))
+  (global_label "VIN" (shape passive) (at 114.3 87.63 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d545bcdd-0f88-5dae-b022-a43b7bdf53f9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3 87.63 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (wire (pts (xy 114.3 97.79) (xy 114.3 100.33)) (stroke (width 0) (type default)) (uuid "f4814308-4275-5feb-981c-a645caee00ec"))
+  (global_label "GND" (shape passive) (at 114.3 100.33 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "eb216f2d-78a3-5246-89f1-718c546cfc94") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3 100.33 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (symbol (lib_id "power:PWR_FLAG") (at 127 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9c7cbd41-86f3-5527-ab9f-52c3acbf69ee")
+    (property "Reference" "#FLG3" (at 127 81.915 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "PWR_FLAG" (at 127 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Footprint" "" (at 127 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 127 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Special symbol for telling ERC where power comes from" (at 127 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Variante" "base" (at 127 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "1262e241-d210-5691-9344-5fc1732e6a8d"))
+    (instances (project "placa-base-heltec" (path "/5fb85f0e-d281-5258-badf-c5fef5e8cd3c/9ba88626-4e15-532f-bea2-03430c5e7b64" (reference "#FLG3") (unit 1)))))
+  (wire (pts (xy 127 83.82) (xy 127 86.36)) (stroke (width 0) (type default)) (uuid "be9c8e37-37a9-5a8f-82fd-0dd545d828ba"))
+  (global_label "VIN" (shape passive) (at 127 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ec74f67d-4361-5fe3-b0ef-b2720b4f6d85") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 127 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))))
+  (embedded_fonts no)
+)

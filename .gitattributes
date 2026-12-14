@@ -1,0 +1,6 @@
+# Finales de linea LF en el repositorio; evita diferencias que son solo CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.jar binary
+*.pdf binary

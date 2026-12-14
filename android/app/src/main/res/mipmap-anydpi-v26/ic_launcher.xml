@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icono adaptativo de RCR.
+
+  Tres capas, cada una con su cometido:
+
+    background   color plano, el mismo fondo que la web de flasheo
+    foreground   tres nodos de malla enlazados, a color
+    monochrome   la misma silueta opaca, para los iconos tematicos de
+                 Android 13+. Tiene su propio dibujo a proposito: en modo
+                 tematico el sistema tine con un solo color CONSERVANDO el
+                 alfa, y los arcos semitransparentes del icono a color se
+                 verian lavados. Ver ic_launcher_monochrome.xml.
+
+  El sufijo -v26 de la carpeta no se puede quitar aunque minSdk sea 26; hay una
+  nota en app/lint.xml explicando por que rompe el build.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

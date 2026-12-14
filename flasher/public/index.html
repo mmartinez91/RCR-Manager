@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RCR · Flasher</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main>
+    <h1>RCR · firmware único</h1>
+    <p>Este binario sirve para cámara, repetidor y router. La actualización es local por USB; el firmware no admite OTA ni FUOTA. La app asigna rol, identidad, red y credenciales después del flasheo.</p>
+    <section>
+      <label for="port">Puerto serie</label>
+      <div class="row">
+        <select id="port"></select>
+        <button id="refresh" class="secondary">Actualizar</button>
+      </div>
+      <label class="check"><input id="erase" type="checkbox"> Borrar la flash antes de instalar</label>
+      <div class="row">
+        <button id="flash">Instalar actualización por USB</button>
+        <button id="stop" class="danger" disabled>Detener</button>
+      </div>
+      <p id="status">Preparando…</p>
+      <pre id="log" aria-live="polite"></pre>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

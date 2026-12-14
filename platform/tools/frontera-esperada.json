@@ -1,0 +1,25 @@
+{
+  "nota": "Inventario de las llamadas que se salen del aislamiento por cliente. Actualizalo A PROPOSITO con: node tools/test-frontera.js --actualiza",
+  "porFichero": {
+    "server/auth.js": 1,
+    "server/tenants.js": 22,
+    "tools/banco-https.js": 1,
+    "tools/notification-worker.js": 1,
+    "tools/restaurar-cliente.js": 3,
+    "tools/tenant.js": 4,
+    "tools/test-aislamiento.js": 9,
+    "tools/test-alerting.js": 2,
+    "tools/test-caida.js": 3,
+    "tools/test-datos.js": 3,
+    "tools/test-escrow-http.js": 2,
+    "tools/test-gestion.js": 4,
+    "tools/test-ingesta.js": 2,
+    "tools/test-lorawan.js": 3,
+    "tools/test-operaciones-ui.js": 2,
+    "tools/test-panel.js": 4,
+    "tools/test-proveedor.js": 2,
+    "tools/test-restauracion.js": 8,
+    "tools/test-usuarios.js": 2
+  },
+  "total": 78
+}

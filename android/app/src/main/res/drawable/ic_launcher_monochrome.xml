@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Version monocroma del icono para los iconos tematicos de Android 13+.
+  Misma geometria que la capa a color, todo opaco: el sistema tine con un
+  solo color conservando el alfa.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M54,30 L33.2,66 L74.8,66 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,30 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 M33.2,66 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 M74.8,66 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>

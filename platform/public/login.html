@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso · Plataforma LoRa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b6bcb'/%3E%3Cpath d='M16 7 L24 23 H8 Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <!-- Tema claro estilo UniFi: se carga el ultimo y solo toca presentacion -->
+  <link rel="stylesheet" href="/css/unifi.css" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-flame">▲</span>
+      <h1>Plataforma LoRa</h1>
+      <p>Gestión de nodos a distancia · Detección térmica de incendios</p>
+    </div>
+    <!-- method y action explicitos: sin ellos, si el JS no llega a
+         ejecutarse el navegador navega a /login.html?email=...&password=...
+         y la contrasena queda en el historial y en los logs del servidor. -->
+    <form id="login-form" method="POST" action="/api/auth/login">
+      <label for="email">Correo</label>
+      <input id="email" name="email" type="email" autocomplete="username" required autofocus />
+
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+
+      <!-- Solo aparece si la cuenta tiene acceso a varios clientes. Una
+           sesion esta atada a UN cliente: sin elegir no se emite token. -->
+      <div id="tenant-wrap" hidden>
+        <label for="tenant">Cliente</label>
+        <select id="tenant" name="tenant"></select>
+        <!-- Para el personal del proveedor, que puede entrar en un cliente
+             del que no es miembro y por tanto no aparece en su lista. -->
+        <input id="tenant-text" name="tenant-text" type="text"
+               placeholder="slug del cliente" hidden />
+      </div>
+
+      <button type="submit" id="login-btn">Entrar</button>
+      <p id="login-error" class="login-error" hidden></p>
+    </form>
+  </div>
+  <script src="/js/login.js"></script>
+</body>
+</html>

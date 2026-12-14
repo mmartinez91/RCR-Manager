@@ -1,0 +1,4 @@
+.pio/
+.vscode/
+# Lo genera tools/version.py en cada compilacion
+include/firmware_build.h

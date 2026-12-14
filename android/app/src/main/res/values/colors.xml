@@ -1,0 +1,8 @@
+<resources>
+    <!--
+      Fondo de la ventana antes del primer fotograma de Compose. Tiene que
+      coincidir con el `surface` del tema claro, o al abrir la app se ve un
+      salto de color.
+    -->
+    <color name="window_background">#FFFCFA</color>
+</resources>

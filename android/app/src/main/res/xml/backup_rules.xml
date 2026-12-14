@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Equivalente de data_extraction_rules.xml para Android 11 y anteriores.
+
+  Con allowBackup="false" esto ya seria redundante, pero se declara igual: si
+  alguien pone allowBackup="true" algun dia, las claves de emparejamiento de
+  los nodos no deben irse en la copia de seguridad por descuido.
+
+  Un <full-backup-content> con solo excluidos equivale a "no copies nada".
+-->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Los nodos hablan HTTP en claro y no hay forma razonable de que hablen otra
+  cosa: son ESP32 en un monte, sin certificados ni nombre de dominio, a los
+  que se llega por 192.168.4.1 o por su IP en la LAN. La plataforma tampoco
+  tiene TLS en la PoC.
+
+  Lo que protege el canal no es TLS, es el reto-respuesta AES-CMAC del
+  protocolo (docs/config-link.md, seccion 4): sin la clave derivada no se
+  puede escribir nada en un nodo, aunque se escuche todo el trafico.
+
+  Cuando la plataforma tenga certificado, quitar cleartextTrafficPermitted
+  de base-config y dejarlo solo en los domain-config de los nodos.
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>

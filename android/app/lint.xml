@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+      ObsoleteSdkInt: lint dice que el sufijo -v26 de mipmap-anydpi-v26 es
+      innecesario porque minSdk ya es 26. Es verdad sobre el papel y falso en
+      la practica: con AGP 8.6.1 y las build-tools del SDK 35, si la carpeta se
+      llama solo "mipmap-anydpi" el merger la lee pero AAPT2 no compila el
+      recurso, y el enlazado falla con "resource mipmap/ic_launcher not found".
+      Comprobado en las dos direcciones. Se queda el -v26.
+    -->
+    <issue id="ObsoleteSdkInt" severity="ignore" />
+</lint>

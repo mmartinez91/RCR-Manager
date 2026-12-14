@@ -1,0 +1,8 @@
+node_modules/
+# Estado local del taller: manifiestos de cada grabacion (registro operativo)
+generated/
+# Restos del flasher antiguo con plantillas: contenian clave de malla y token
+networks.json
+templates.json
+templates.json.bak
+.env

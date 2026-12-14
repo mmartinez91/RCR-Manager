@@ -1,0 +1,281 @@
+// Redes del cliente. La app de campo la necesita para saber a que red sube
+// la ficha de un nodo cuando el cliente tiene mas de una.
+app.get('/api/networks', auth.requireAuth, async (req, res, next) => {
+  try {
+    const filas = await pg.withTenant(req.tenant.id, (t) => t.all(
+      `SELECT r.slug, r.name, r.kind, r.protocol_version, r.region,
+              s.name AS site,
+              (SELECT count(*) FROM nodes n WHERE n.network_id = r.id)::int AS nodes
+         FROM networks r LEFT JOIN sites s ON s.id = r.site_id
+        WHERE r.archived_at IS NULL ORDER BY r.slug`
+    ), { readOnly: true });
+    res.json({ tenant: req.tenant.slug, networks: filas });
+  } catch (err) { next(err); }
+});
+
+// ---------------------------------------------------------------------
+// Ficha de los nodos: lo que escribe la app de campo (android/).
+//
+// La posicion vive en el nodo, que es el dato del hierro. Pero la posicion
+// del fuego la calcula ESTA plataforma, con SU copia, en server/geo.js. Si
+// las dos no dicen lo mismo, el sistema sigue funcionando y avisando desde
+// el sitio equivocado, que es el fallo mas caro porque no se ve. De ahi que
+// la app, cada vez que escribe en un nodo, encole tambien la subida aqui.
+//
+// COMPATIBILIDAD: :id sigue siendo el NODE_ID del firmware, como en la
+// version mono-cliente, asi que la app no necesita cambios mientras el
+// cliente tenga UNA red. Con varias hay que decir cual (?network=slug o
+// "network" en el cuerpo), porque el nodo 1 puede existir en las dos y
+// adivinar seria escribir la ficha en el poste equivocado.
+// ---------------------------------------------------------------------
+
+function num(v, min, max) {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+  if (v < min || v > max) return null;
+  return v;
+}
+
+function str(v, maxLen) {
+  if (typeof v !== 'string') return null;
+  const s = v.trim();
+  return s.length && s.length <= maxLen ? s : null;
+}
+
+const ROL_TEXTO = { 0: 'sensor', 1: 'repeater', 2: 'router' };
+const PERFIL_POR_ROL = { sensor: 'rcr-camara-termica', repeater: 'rcr-repetidor',
+                         router: 'rcr-router' };
+
+// Resuelve la red a la que se refiere una peticion de ficha de nodo.
+async function resuelveRed(t, pedida) {
+  if (pedida) {
+    const r = await t.one('SELECT id, slug FROM networks WHERE slug = $1 AND archived_at IS NULL',
+                          [pedida]);
+    return r ? { red: r } : { error: `no existe la red ${pedida} en este cliente` };
+  }
+  const redes = await t.all('SELECT id, slug FROM networks WHERE archived_at IS NULL LIMIT 2');
+  if (redes.length === 1) return { red: redes[0] };
+  if (!redes.length) return { error: 'este cliente no tiene ninguna red dada de alta' };
+  return { error: 'este cliente tiene varias redes: indica cual con ?network=<slug>' };
+}
+
+app.get('/api/nodes', auth.requireAuth, async (req, res, next) => {
+  try {
+    const filas = await pg.withTenant(req.tenant.id, async (t) => {
+      const nodos = await t.all(SQL_NODOS);
+      const cams = await t.all('SELECT * FROM cameras ORDER BY node_id, camera_id');
+      const porNodo = new Map();
+      for (const c of cams) {
+        if (!porNodo.has(c.node_id)) porNodo.set(c.node_id, []);
+        porNodo.get(c.node_id).push(c);
+      }
+      return nodos.map((n) => ({
+        id: n.node_addr,
+        uuid: n.id,
+        network: n.network_slug,
+        name: n.name,
+        role: n.role,
+        profile: n.profile_slug,
+        lat: n.lat, lon: n.lon, alt_m: n.alt_m, tower_m: n.tower_m, notes: n.notes,
+        status: n.last_seen == null ? null : {
+          last_seen: n.last_seen, last_telemetry: n.last_telemetry,
+          battery_pct: n.battery_pct, last_rssi_dbm: n.last_rssi_dbm,
+          gateway_id: n.gateway_addr, duty_remaining_s: n.duty_remaining_s,
+          duty_permille: n.duty_permille, ...(n.state || {}),
+        },
+        cameras: porNodo.get(n.id) || [],
+      }));
+    }, { readOnly: true });
+    res.json(filas);
+  } catch (err) { next(err); }
+});
+
+// Ficha del emplazamiento. Crea el nodo si no se conocia: un poste nuevo se
+// configura en el monte antes de que nadie lo haya dado de alta en el panel,
+// y obligar a crearlo primero a mano solo garantiza que alguien se lo salte y
+// acabe con la ficha sin subir.
+app.put('/api/nodes/:id', auth.requireAuth,
+        auth.requireRole('owner', 'admin', 'operator', 'installer'), async (req, res, next) => {
+  try {
+    const addr = Number(req.params.id);
+    if (!Number.isInteger(addr) || addr < 1 || addr > 65534) {
+      return res.status(400).json({ error: 'id de nodo fuera de rango (1..65534)' });
+    }
+    const body = req.body || {};
+    const lat = num(body.lat, -90, 90);
+    const lon = num(body.lon, -180, 180);
+    if (lat === null || lon === null) {
+      return res.status(400).json({ error: 'lat/lon ausentes o fuera de rango' });
+    }
+    const altM = num(body.altM, -500, 5000);
+    const towerM = num(body.towerM, 0, 100);
+    const name = str(body.name, 60);
+    const notes = str(body.notes, 200);
+    // role llega como entero del firmware (0 cam, 1 rep, 2 rtr) o como texto.
+    const rolNum = num(body.role, 0, 2);
+    const rol = rolNum !== null ? ROL_TEXTO[rolNum]
+              : (['sensor', 'repeater', 'router'].includes(body.role) ? body.role : null);
+
+    const salida = await pg.withTenant(req.tenant.id, async (t) => {
+      const rr = await resuelveRed(t, str(req.query.network, 40) || str(body.network, 40));
+      if (rr.error) return { status: 400, body: { error: rr.error } };
+      const red = rr.red;
+
+      const existe = await t.one(
+        'SELECT * FROM nodes WHERE network_id = $1 AND node_addr = $2', [red.id, addr]);
+
+      if (!existe) {
+        if (!rol) {
+          return { status: 400,
+                   body: { error: 'nodo nuevo: hace falta role (0 cam, 1 rep, 2 rtr)' } };
+        }
+        const perfil = await t.one(
+          `SELECT id FROM device_profiles WHERE slug = $1 AND tenant_id IS NULL`,
+          [PERFIL_POR_ROL[rol]]);
+        const nuevo = await t.one(
+          `INSERT INTO nodes (tenant_id, network_id, node_addr, profile_id, name, role,
+                              lat, lon, alt_m, tower_m, notes)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
+          [req.tenant.id, red.id, addr, perfil ? perfil.id : null,
+           name || `nodo-${addr}`, rol, lat, lon,
+           altM === null ? 0 : altM, towerM === null ? 10 : towerM, notes]);
+        return { status: 201,
+                 body: { ok: true, created: true, id: addr, uuid: nuevo.id, network: red.slug } };
+      }
+
+      await t.query(
+        `UPDATE nodes SET name = $2, lat = $3, lon = $4, alt_m = $5, tower_m = $6,
+                          notes = $7, updated_at = now()
+          WHERE id = $1`,
+        [existe.id, name || existe.name, lat, lon,
+         altM === null ? existe.alt_m : altM,
+         towerM === null ? existe.tower_m : towerM,
+         notes === null ? existe.notes : notes]);
+
+      // Mover un poste invalida la geometria de TODAS sus camaras: el azimut
+      // sigue siendo el mismo, pero el vertice desde el que se proyecta ya
+      // no. Se sube calib_version para que ninguna alerta historica quede
+      // comparada contra una calibracion que no es la que tenia.
+      const movido = Math.abs(existe.lat - lat) > 1e-7 || Math.abs(existe.lon - lon) > 1e-7;
+      if (movido) {
+        await t.query(
+          `UPDATE cameras SET calib_version = calib_version + 1, calibrated_at = now()
+            WHERE node_id = $1`, [existe.id]);
+      }
+      return { status: 200,
+               body: { ok: true, created: false, id: addr, uuid: existe.id,
+                       network: red.slug, movedAndRecalibrated: movido } };
+    });
+
+    if (salida.status < 400) {
+      await T.auditTenant(req.tenant.id, {
+        event: 'nodo_ficha', actorId: req.user.id, actorEmail: req.user.email, ip: req.ip,
+        detail: { nodo: addr, ...salida.body },
+      });
+    }
+    res.status(salida.status).json(salida.body);
+  } catch (err) { next(err); }
+});
+
+// Calibracion de una camara del poste.
+app.put('/api/nodes/:id/cameras/:cam', auth.requireAuth,
+        auth.requireRole('owner', 'admin', 'operator', 'installer'), async (req, res, next) => {
+  try {
+    const addr = Number(req.params.id);
+    const cam = Number(req.params.cam);
+    if (!Number.isInteger(addr) || addr < 1 || addr > 65534) {
+      return res.status(400).json({ error: 'id de nodo fuera de rango' });
+    }
+    if (!Number.isInteger(cam) || cam < 1 || cam > 4) {
+      return res.status(400).json({ error: 'camera_id fuera de rango (1..4)' });
+    }
+    const b = req.body || {};
+    const azimuth = num(b.azimuthDeg, 0, 359.99);
+    const fovH = num(b.fovHDeg, 0.1, 180);
+    const fovV = num(b.fovVDeg, 0.1, 180);
+    const resX = num(b.resX, 1, 4096);
+    const resY = num(b.resY, 1, 4096);
+    if (azimuth === null || fovH === null || fovV === null || resX === null || resY === null) {
+      return res.status(400).json({
+        error: 'azimuthDeg, fovHDeg, fovVDeg, resX y resY son obligatorios y con rango' });
+    }
+    const tilt = num(b.tiltDeg, -90, 90);
+    const label = str(b.label, 40);
+
+    const salida = await pg.withTenant(req.tenant.id, async (t) => {
+      const rr = await resuelveRed(t, str(req.query.network, 40) || str(b.network, 40));
+      if (rr.error) return { status: 400, body: { error: rr.error } };
+      const nodo = await t.one(
+        'SELECT id FROM nodes WHERE network_id = $1 AND node_addr = $2', [rr.red.id, addr]);
+      if (!nodo) {
+        return { status: 404,
+                 body: { error: 'ese nodo no esta registrado: sube antes su ficha' } };
+      }
+      const existe = await t.one(
+        'SELECT * FROM cameras WHERE node_id = $1 AND camera_id = $2', [nodo.id, cam]);
+
+      if (!existe) {
+        await t.query(
+          `INSERT INTO cameras (tenant_id, node_id, camera_id, label, azimuth_deg, tilt_deg,
+                                fov_h_deg, fov_v_deg, res_x, res_y, calib_version, calibrated_at)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,1,now())`,
+          [req.tenant.id, nodo.id, cam, label, azimuth, tilt === null ? 4 : tilt,
+           fovH, fovV, resX, resY]);
+        return { status: 201, body: { ok: true, created: true, calibVersion: 1 } };
+      }
+
+      // La version sube solo si cambio la GEOMETRIA: renombrar una camara no
+      // invalida las alertas que ya se estimaron con ella, y marcarlas como
+      // incomparables cuando si lo son es tan malo como lo contrario.
+      const nuevoTilt = tilt === null ? existe.tilt_deg : tilt;
+      const cambioGeometria =
+        Math.abs(existe.azimuth_deg - azimuth) > 1e-6 ||
+        Math.abs(existe.tilt_deg - nuevoTilt) > 1e-6 ||
+        Math.abs(existe.fov_h_deg - fovH) > 1e-6 ||
+        Math.abs(existe.fov_v_deg - fovV) > 1e-6 ||
+        existe.res_x !== resX || existe.res_y !== resY;
+      const version = existe.calib_version + (cambioGeometria ? 1 : 0);
+
+      await t.query(
+        `UPDATE cameras SET label = $2, azimuth_deg = $3, tilt_deg = $4, fov_h_deg = $5,
+                            fov_v_deg = $6, res_x = $7, res_y = $8, calib_version = $9,
+                            calibrated_at = CASE WHEN $10 THEN now() ELSE calibrated_at END
+          WHERE id = $1`,
+        [existe.id, label === null ? existe.label : label, azimuth, nuevoTilt,
+         fovH, fovV, resX, resY, version, cambioGeometria]);
+      return { status: 200,
+               body: { ok: true, created: false, calibVersion: version,
+                       geometryChanged: cambioGeometria } };
+    });
+
+    if (salida.status < 400) {
+      await T.auditTenant(req.tenant.id, {
+        event: 'camara_calibracion', actorId: req.user.id, actorEmail: req.user.email,
+        ip: req.ip, detail: { nodo: addr, camara: cam, ...salida.body },
+      });
+    }
+    res.status(salida.status).json(salida.body);
+  } catch (err) { next(err); }
+});
+
+// Series de telemetria de un nodo: lo que el esquema anterior no guardaba
+// (solo tenia el ultimo valor de cada magnitud).
+app.get('/api/nodes/:id/telemetry', auth.requireAuth, async (req, res, next) => {
+  try {
+    const addr = Number(req.params.id);
+    if (!Number.isInteger(addr)) return res.status(400).json({ error: 'id invalido' });
+    const horas = Math.min(Number(req.query.hours) || 24, 24 * 90);
+    const filas = await pg.withTenant(req.tenant.id, async (t) => {
+      const rr = await resuelveRed(t, str(req.query.network, 40));
+      if (rr.error) return null;
+      const nodo = await t.one(
+        'SELECT id FROM nodes WHERE network_id = $1 AND node_addr = $2', [rr.red.id, addr]);
+      if (!nodo) return null;
+      return t.all(
+        `SELECT ts, rssi, snr, gateway_addr, payload FROM telemetry_samples
+          WHERE node_id = $1 AND ts > now() - ($2 || ' hours')::interval
+          ORDER BY ts`, [nodo.id, String(horas)]);
+    }, { readOnly: true });
+    if (filas === null) return res.status(404).json({ error: 'nodo no encontrado' });
+    res.json({ node: addr, hours: horas, samples: filas });
+  } catch (err) { next(err); }
+});

@@ -1,0 +1,455 @@
+/* =====================================================================
+   Gestión del inventario. Comparte los tokens de color y la cabecera con
+   app.css, que cargan las dos páginas.
+   ===================================================================== */
+
+.gestion-body { display: flex; flex-direction: column; min-height: 100%; }
+
+.gestion-layout {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------- Rail de navegación ---------------- */
+.rail {
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rail a {
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 10px 18px;
+  border-left: 3px solid transparent;
+  font-size: 14px;
+}
+
+.rail a:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+
+.rail a.activo {
+  color: var(--text);
+  border-left-color: var(--accent);
+  background: rgba(255, 122, 60, 0.08);
+  font-weight: 600;
+}
+
+/* ---------------- Contenido ---------------- */
+.vista {
+  padding: 20px 24px 60px;
+  overflow-y: auto;
+  max-width: 1200px;
+}
+
+.cargando { color: var(--text-dim); padding: 20px 0; }
+
+/* ---------------- Operación diaria ---------------- */
+.ops-titulo { margin: 2px 0 18px; }
+.ops-titulo h1 { font-size: 22px; margin: 0 0 4px; }
+.ops-titulo p { color: var(--text-dim); font-size: 13px; margin: 0; max-width: 760px; }
+.ops-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.ops-kpi {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 104px;
+}
+.ops-kpi small { color: var(--text-dim); text-transform: uppercase; letter-spacing: .04em; font-size: 10px; }
+.ops-kpi strong { font-size: 26px; margin: 8px 0 3px; font-variant-numeric: tabular-nums; }
+.ops-kpi span { color: var(--text-dim); font-size: 11px; }
+.ops-kpi.alarma { border-color: var(--alarm); }
+.ops-kpi.alarma strong { color: var(--alarm); }
+.ops-kpi.aviso { border-color: var(--warn); }
+.ops-kpi.ok strong { color: var(--ok); }
+.ops-enlaces { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.ops-dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(280px, .8fr) minmax(420px, 1.2fr);
+  gap: 18px;
+  align-items: start;
+}
+.ops-paso {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(120px, .45fr);
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.ops-checks { display: flex; flex-direction: column; gap: 7px; color: var(--text-dim); font-size: 12px; }
+.ops-checks label { display: flex; align-items: center; gap: 7px; }
+.ops-select-rol {
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 7px;
+}
+
+.bloque {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.bloque h2 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bloque h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-dim); }
+
+/* El bloque de lo que llega de la radio y el de lo que no se toca desde
+   aquí tienen que distinguirse de un vistazo del bloque editable: el peor
+   error de esta pantalla es creer que se ha reconfigurado el poste. */
+.bloque-hierro {
+  border-style: dashed;
+  background: transparent;
+}
+
+.bloque-alarma { border-color: var(--alarm); }
+
+.volver { color: var(--text-dim); text-decoration: none; font-size: 13px; }
+.volver:hover { color: var(--text); }
+
+.ficha-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 18px;
+  flex-wrap: wrap;
+}
+
+.ficha-cabecera h1 { font-size: 20px; }
+
+/* ---------------- Tablas ---------------- */
+.tabla-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.tabla-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabla-scroll .tabla { min-width: max-content; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+.tabla th {
+  text-align: left;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tabla td {
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(42, 53, 66, .5);
+  vertical-align: middle;
+}
+
+.tabla tbody tr:hover { background: rgba(255, 255, 255, .02); }
+.tabla td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla td.acciones { text-align: right; white-space: nowrap; }
+.tabla a { color: var(--accent); text-decoration: none; }
+.tabla a:hover { text-decoration: underline; }
+
+.fila-apagada { opacity: .45; }
+/* Alarma real y sin acusar en el historial: tiene que saltar a la vista entre
+   cien filas de simulaciones y de alarmas ya resueltas. */
+.fila-alarma > td:first-child { border-left: 3px solid var(--alarm); }
+
+/* La frase de paso en claro, en su diálogo. Monoespaciada y seleccionable de
+   un golpe: cuanto menos tiempo esté en pantalla, mejor. El borde rojo es
+   deliberado: quien la ve tiene que notar que está mirando un secreto. */
+.clave-en-claro {
+  display: block;
+  padding: .6rem .8rem;
+  border: 1px solid var(--alarm);
+  border-radius: 4px;
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+  word-break: break-all;
+  user-select: all;
+}
+.fila-rechazada td { color: var(--alarm); }
+
+code { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 12px; }
+code.detalle { color: var(--text-dim); font-size: 11px; }
+
+/* ---------------- Chips ---------------- */
+.chip {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chip-ok    { background: rgba(53, 199, 89, .15);  color: var(--ok); }
+.chip-warn  { background: rgba(240, 168, 48, .15); color: var(--warn); }
+.chip-alarm { background: rgba(255, 64, 64, .15);  color: var(--alarm); }
+.chip-dim   { background: rgba(107, 118, 131, .15); color: var(--offline); }
+/* Planificado tiene color propio a propósito: un poste que aún no se ha
+   instalado no puede verse igual que uno que se ha caído. */
+.chip-plan  { background: rgba(120, 150, 220, .15); color: #8ba7e0; }
+
+a.chip { text-decoration: none; }
+
+/* ---------------- Notas ---------------- */
+.nota {
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 9px 12px;
+  border-radius: 5px;
+  border-left: 3px solid;
+  margin-bottom: 12px;
+  color: var(--text-dim);
+}
+
+.nota-info  { border-color: var(--border); background: rgba(255, 255, 255, .02); }
+.nota-aviso { border-color: var(--warn); background: rgba(240, 168, 48, .07); color: #e5c48a; }
+.nota-error { border-color: var(--alarm); background: rgba(255, 64, 64, .08); color: #ffb3b3; }
+
+.texto-alarma { color: var(--alarm); font-weight: 600; }
+.texto-aviso  { color: var(--warn); font-weight: 600; }
+.dim { color: var(--text-dim); }
+small.ayuda { display: block; color: var(--text-dim); font-size: 11.5px; margin-top: 3px; }
+
+/* ---------------- Datos (dl) ---------------- */
+.datos {
+  display: grid;
+  grid-template-columns: minmax(140px, max-content) 1fr;
+  gap: 5px 16px;
+  font-size: 13px;
+}
+
+.datos dt { color: var(--text-dim); }
+.datos dd { color: var(--text); }
+
+/* ---------------- Formularios ---------------- */
+.form { display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
+.form-ancho { max-width: 700px; }
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo label { font-size: 12px; color: var(--text-dim); }
+
+.campo input, .campo select, .campo textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 13.5px;
+  font-family: inherit;
+  width: 100%;
+}
+
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.filtros { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+
+.filtros select, .filtros input {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  padding: 5px 8px;
+  font-size: 12.5px;
+}
+
+/* ---------------- Botones ---------------- */
+.btn {
+  background: var(--accent);
+  border: none;
+  border-radius: 5px;
+  color: #14100c;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 16px;
+  cursor: pointer;
+  align-self: flex-start;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover { filter: brightness(1.1); }
+
+.btn-mini {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+  padding: 3px 9px;
+  cursor: pointer;
+  margin-left: 6px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-mini:hover { color: var(--text); border-color: var(--text-dim); }
+
+/* Lo que tiene consecuencias que no se ven desde el navegador: revocar una
+   credencial deja un despliegue mudo, mover un poste cambia dónde se
+   dibujan los fuegos. */
+.btn-cuidado { border-color: var(--alarm); color: #ff8888; }
+.btn-cuidado:hover { color: #fff; background: rgba(255, 64, 64, .15); }
+
+.acciones-ficha { display: flex; gap: 8px; flex-wrap: wrap; }
+.lista { font-size: 12.5px; color: var(--text-dim); padding-left: 18px; }
+.lista li { margin: 3px 0; }
+
+/* ---------------- Brújula de cámaras ---------------- */
+.brujula { width: 220px; height: 220px; display: block; margin: 6px 0 14px; }
+.brujula-borde { fill: rgba(255, 255, 255, .02); stroke: var(--border); }
+.brujula-cardinal { fill: var(--text-dim); font-size: 11px; text-anchor: middle; }
+.brujula-num { fill: var(--text); font-size: 11px; font-weight: 700; text-anchor: middle; }
+
+.brujula-sector {
+  fill: rgba(255, 122, 60, .22);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+/* Una cámara sin calibrar dibuja un sector que NO es el que ve de verdad:
+   se pinta distinto para que no se confunda con un dato bueno. */
+.brujula-sector.sin-calibrar {
+  fill: rgba(240, 168, 48, .12);
+  stroke: var(--warn);
+  stroke-dasharray: 4 3;
+}
+
+/* ---------------- Modal ---------------- */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px;
+  max-width: 640px;
+  width: calc(100% - 40px);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal h2 { font-size: 16px; margin-bottom: 12px; }
+.modal-pie { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+
+.secreto {
+  background: var(--bg-input);
+  border: 1px solid var(--warn);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.secreto label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.secreto input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+  padding: 4px 0;
+}
+
+.secreto input:focus { outline: 1px solid var(--accent); }
+
+/* ---------------- Aviso flotante ---------------- */
+.aviso-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 460px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  z-index: 2100;
+  border-left: 4px solid;
+  background: var(--bg-panel);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+}
+
+.aviso-ok    { border-color: var(--ok);    color: var(--text); }
+.aviso-aviso { border-color: var(--warn);  color: #e5c48a; }
+.aviso-error { border-color: var(--alarm); color: #ffb3b3; }
+
+.contador-alertas { font-size: 12.5px; margin-left: 10px; }
+
+@media (max-width: 800px) {
+  .ops-kpis { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+  .ops-dos-columnas { grid-template-columns: 1fr; }
+  .gestion-layout { grid-template-columns: 1fr; }
+  .rail { flex-direction: row; overflow-x: auto; border-right: none;
+          border-bottom: 1px solid var(--border); }
+  .rail a { border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .rail a.activo { border-left: none; border-bottom-color: var(--accent); }
+}
+
+@media (max-width: 520px) {
+  .ops-kpis { grid-template-columns: 1fr; }
+  .ops-paso { grid-template-columns: 1fr; }
+}
+
+/* ---------------- Series de telemetría ---------------- */
+.grafica { margin: 10px 0 16px; }
+.serie { width: 100%; max-width: 620px; height: auto; display: block; }
+.serie-guia { stroke: var(--border); stroke-width: 1; }
+.serie-eje { fill: var(--text-dim); font-size: 9px; text-anchor: end; }
+.serie-linea { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.serie-ultimo { fill: var(--accent); }
+
+/* Contenido de una trama serie: sin espacios, asi que hay que dejarle partirse
+   o desborda la tabla entera. */
+.trama-serie code { word-break: break-all; white-space: normal; }

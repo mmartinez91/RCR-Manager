@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma LoRa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b6bcb'/%3E%3Cpath d='M16 7 L24 23 H8 Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/gestion.css" />
+  <link rel="stylesheet" href="/css/armazon.css" />
+  <!-- Tema claro estilo UniFi: se carga el ultimo y solo toca presentacion -->
+  <link rel="stylesheet" href="/css/unifi.css" />
+</head>
+<body class="app-body">
+
+  <!-- Cabecera jerarquica: producto -> cliente -> emplazamiento. El boton
+       abre el Site Manager sin esconder el contexto operativo actual. -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a class="brand-producto" href="#/cartera" title="Cartera de clientes">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M5 4h14v4H5zM5 10h14v4H5zM5 16h14v4H5z" />
+            <circle cx="8" cy="6" r="1" /><circle cx="8" cy="12" r="1" />
+            <circle cx="8" cy="18" r="1" />
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>RCR</strong><small>Network</small></span>
+      </a>
+      <span id="support-badge" class="tag-support" hidden>SOPORTE</span>
+    </div>
+
+    <button id="context-switch" class="context-switch" type="button"
+            aria-haspopup="dialog" aria-expanded="false">
+      <span class="contexto-bloque">
+        <span class="contexto-kicker">Cliente</span>
+        <strong id="tenant-name"></strong>
+      </span>
+      <span class="contexto-separador">/</span>
+      <span class="contexto-bloque">
+        <span class="contexto-kicker">Emplazamiento</span>
+        <strong id="site-name">Todos</strong>
+      </span>
+      <span class="contexto-chevron" aria-hidden="true">⌄</span>
+    </button>
+
+    <div id="topbar-title" class="topbar-title" hidden>Site Manager</div>
+
+    <!-- El contador de alarmas vive en la cabecera y NO lo filtra el
+         emplazamiento activo: un fuego de otro monte tiene que verse. -->
+    <div class="topbar-alarma" id="alarm-badge"></div>
+
+    <div class="topbar-user">
+      <span class="topbar-health" title="Plataforma conectada" aria-label="Plataforma conectada"></span>
+      <span id="user-avatar" class="user-avatar" aria-hidden="true">U</span>
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn-ghost">Salir</button>
+    </div>
+  </header>
+
+  <!-- Banda de alarma. Fuera de la sección y fuera del ámbito de sitio.
+       Es un enlace, nunca una redirección: si el panel navegase solo, el
+       instalador perdería el formulario que estaba rellenando. -->
+  <div class="banda" id="banda" hidden></div>
+
+  <!-- Site Manager: cartera de clientes y sitios accesibles. Es un selector
+       de contexto, no una fuente de permisos; el servidor vuelve a validar
+       membresia y rol cuando se cambia de tenant. -->
+  <div class="contexto-fondo" id="contexto-fondo" hidden>
+    <section class="contexto-dialogo" role="dialog" aria-modal="true"
+             aria-labelledby="contexto-titulo">
+      <header class="contexto-cabecera">
+        <div>
+          <span class="contexto-eyebrow">Site Manager</span>
+          <h2 id="contexto-titulo">Clientes y emplazamientos</h2>
+        </div>
+        <button id="contexto-cerrar" class="btn-ghost" type="button" title="Cerrar">✕</button>
+      </header>
+      <div class="contexto-busqueda">
+        <label for="contexto-filtro" class="sr-solo">Buscar cliente o emplazamiento</label>
+        <input id="contexto-filtro" type="search"
+               placeholder="Buscar cliente o emplazamiento…" autocomplete="off" />
+      </div>
+      <div id="contexto-lista" class="contexto-lista"></div>
+      <footer class="contexto-pie">
+        Los permisos se aplican por cliente. El emplazamiento solo filtra inventario;
+        las alarmas del cliente activo permanecen visibles.
+      </footer>
+    </section>
+  </div>
+
+  <div class="app-layout">
+    <nav class="rail" id="rail"></nav>
+
+    <div class="app-contenido">
+      <!-- El mapa y las secciones son HERMANOS. El contenedor del mapa se
+           crea una vez y se muestra u oculta: sacarlo del DOM rompería la
+           instancia de Leaflet, y volver a inicializarla sobre el mismo
+           elemento lanza «Map container is already initialized». -->
+      <div id="mapa-vivo" class="mapa-vivo" hidden>
+        <div id="map"></div>
+      </div>
+      <main class="vista" id="vista"></main>
+    </div>
+
+    <!-- Panel lateral de detalle. Sustituye al popup de Leaflet: el popup
+         vivía dentro del marcador y el refresco lo destruía cada 5 s con el
+         botón de acusar recibo dentro. -->
+    <aside class="panel" id="panel" hidden>
+      <div class="panel-cabecera">
+        <h2 id="panel-titulo"></h2>
+        <button class="btn-ghost" data-accion="cerrar-panel" title="Cerrar">✕</button>
+      </div>
+      <div class="panel-cuerpo" id="panel-cuerpo"></div>
+      <div class="panel-pie" id="panel-pie"></div>
+    </aside>
+  </div>
+
+  <div class="modal-fondo" id="modal-fondo" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+  <div class="aviso-flotante" id="aviso" hidden></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <!-- Orden de dependencia, sin empaquetador: utilidades, armazón, y las
+       secciones que se registran en él. Nada de async: armazon.js tiene que
+       estar cargado antes de que cualquier sección se registre. -->
+  <script src="/js/comun.js"></script>
+  <script src="/js/armazon.js"></script>
+  <script src="/js/mapa.js"></script>
+  <script src="/js/gestion.js"></script>
+  <script src="/js/operaciones.js"></script>
+  <script src="/js/alertas.js"></script>
+  <script src="/js/cuenta.js"></script>
+</body>
+</html>

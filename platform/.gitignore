@@ -1,0 +1,22 @@
+.env
+.env.production
+deploy/.env.production
+node_modules/
+*.db
+
+# Copias de seguridad del .env: contienen secretos igual que el original.
+.env.bak*
+.env.*.bak
+
+# SQLite deja ficheros -wal y -shm junto al .db: el patron *.db no los cubre
+# y contienen los mismos datos.
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Exports de cliente: son datos de infraestructura de un tercero.
+export-*.json
+
+# HTTPS local del banco (tools/banco-https.js): clave privada de la CA y del
+# servidor, y el token del router. Nunca al repositorio.
+data/banco-tls/

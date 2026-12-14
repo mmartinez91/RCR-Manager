@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ni copia en la nube ni transferencia a otro dispositivo.
+
+  La app guarda los codigos de emparejamiento de los nodos. Estan cifrados con
+  una clave del llavero del sistema, que no se puede exportar, asi que una
+  copia de seguridad se llevaria bytes indescifrables de todas formas: lo unico
+  que conseguiria es que el tecnico creyera que su movil nuevo ya esta
+  configurado cuando en realidad tiene basura.
+
+  Mejor no copiar nada y que el emparejamiento se repita a proposito.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </device-transfer>
+</data-extraction-rules>

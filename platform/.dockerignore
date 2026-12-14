@@ -1,0 +1,10 @@
+.git
+.env*
+node_modules
+legacy-sqlite
+legacy-frontend
+backups
+*.db
+*.dump
+export-*.json
+npm-debug.log*

@@ -1,0 +1,4 @@
+<resources>
+    <!-- El mismo, para el tema oscuro: coincide con el `surface` oscuro. -->
+    <color name="window_background">#141210</color>
+</resources>

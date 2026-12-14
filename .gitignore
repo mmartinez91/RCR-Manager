@@ -1,0 +1,8 @@
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Cada componente tiene además su propio .gitignore

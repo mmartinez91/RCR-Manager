@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icono de RCR: tres nodos de una malla unidos entre si.
+
+  Lienzo 108x108; el launcher solo garantiza el circulo de radio 33 desde
+  (54,54). Los nodos estan a 24 del centro y tienen radio 6: todo cabe en 30.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Enlaces de la malla -->
+    <path
+        android:strokeColor="#9FB3C8"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M54,30 L33.2,66 L74.8,66 Z" />
+
+    <!-- Nodos -->
+    <path
+        android:fillColor="#F28C28"
+        android:pathData="M54,30 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <path
+        android:fillColor="#4A90E2"
+        android:pathData="M33.2,66 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <path
+        android:fillColor="#4A90E2"
+        android:pathData="M74.8,66 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>

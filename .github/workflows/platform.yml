@@ -1,0 +1,131 @@
+# =====================================================================
+# Puerta de despliegue. No es decoracion.
+#
+# El riesgo que puede matar el negocio actual no es una funcionalidad que
+# falte: es romper la deteccion de incendios que YA funciona. La unica defensa
+# son estas suites, y una suite que solo se ejecuta cuando alguien se acuerda
+# no defiende nada. Este flujo las ejecuta en cada push y en cada pull request,
+# y si una falla, falla el trabajo.
+#
+# Dos detalles que NO son opcionales:
+#   · El rol de aplicacion se crea con NOSUPERUSER NOBYPASSRLS. Si el CI
+#     arrancase el servidor con el rol dueno, la suite de aislamiento pasaria
+#     sin probar absolutamente nada: el dueno ve todas las filas.
+#   · El servidor se arranca con DATABASE_ADMIN_URL vacio, igual que en
+#     produccion: asi el CI tambien comprueba que el servidor no necesita la
+#     credencial de migracion para funcionar.
+# =====================================================================
+name: Plataforma
+
+on:
+  push:
+    paths: ['platform/**', '.github/workflows/platform.yml']
+  pull_request:
+    paths: ['platform/**', '.github/workflows/platform.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  suites:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform
+
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: rcr
+          POSTGRES_PASSWORD: ci_dueno_no_secreto
+          POSTGRES_DB: rcr
+        ports:
+          - 5433:5432
+        # Sin esta espera, el primer paso que toca la base falla de forma
+        # intermitente y parece un fallo del codigo.
+        options: >-
+          --health-cmd "pg_isready -U rcr -d rcr"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      # La contrasena del rol de aplicacion es de usar y tirar y vive solo en
+      # este contenedor efimero: no hay nada que guardar en secretos de GitHub
+      # para esto. Los secretos de verdad (SMTP, escrow, JWT de produccion) no
+      # hacen falta aqui, y por eso este flujo NO los pide.
+      PGHOST: 127.0.0.1
+      PGPORT: 5433
+      DATABASE_ADMIN_URL: postgres://rcr:ci_dueno_no_secreto@127.0.0.1:5433/rcr
+      DATABASE_URL: postgres://rcr_app:ci_app_no_secreto@127.0.0.1:5433/rcr
+      JWT_SECRET: ci-jwt-de-usar-y-tirar-con-mas-de-32-caracteres
+      # 32 bytes en hex, de usar y tirar. Sin esto la suite de custodia solo
+      # comprobaria que el modulo falla cerrado y se saltaria el camino real:
+      # guardar, leer con registro, sustituir y retirar.
+      ESCROW_KEY: 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
+      PORT: 8080
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+
+      - run: npm ci
+
+      - name: Rol de aplicacion sin BYPASSRLS
+        # Se crea con contrasena conocida (pg-bootstrap.js genera una aleatoria
+        # y la imprime, que es lo correcto para una maquina de verdad pero no
+        # se puede leer desde aqui sin parsear su salida). Despues se ejecuta
+        # pg-bootstrap para los permisos y para que reafirme
+        # NOSUPERUSER NOBYPASSRLS, que es lo que sostiene el aislamiento.
+        run: |
+          node -e "
+            const { Client } = require('pg');
+            (async () => {
+              const c = new Client({ connectionString: process.env.DATABASE_ADMIN_URL });
+              await c.connect();
+              await c.query(\"CREATE ROLE rcr_app LOGIN PASSWORD 'ci_app_no_secreto' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT\");
+              await c.end();
+            })().catch((e) => { console.error(e.message); process.exit(1); });
+          "
+          npm run bootstrap
+
+      - name: Migraciones
+        run: npm run migrate
+
+      - name: Comprobar que el esquema queda al dia
+        run: npm run migrate:status
+
+      - name: Arrancar la plataforma
+        # En segundo plano y con DATABASE_ADMIN_URL vacio, como en produccion.
+        run: |
+          DATABASE_ADMIN_URL= nohup node server/index.js > /tmp/rcr-servidor.log 2>&1 &
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/healthz" || true)
+            if [ "$code" = "200" ]; then echo "servidor listo"; exit 0; fi
+            sleep 1
+          done
+          echo "el servidor no ha llegado a responder"; cat /tmp/rcr-servidor.log; exit 1
+
+      - name: Suites completas
+        run: npm test
+
+      - name: Suite de navegador
+        # Los runners de GitHub traen Chrome preinstalado. Si algun dia deja de
+        # estar, la suite lo dice en voz alta y no falla el trabajo por eso.
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run test:ui
+
+      - name: Registro del servidor si algo ha fallado
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-servidor
+          path: /tmp/rcr-servidor.log
+          if-no-files-found: warn
